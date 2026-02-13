@@ -3,102 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Valentine's Day Celebration</title>
+    <title>Valentine's Day Countdown</title>
     <style>
         body {
-            background-color: #ffdddd;
-            font-family: Arial, sans-serif;
             text-align: center;
-            overflow: hidden;
-        }
-        #intro {
-            display: block;
-            margin-top: 50px;
+            background-color: #f8d7da;
+            font-family: Arial, sans-serif;
         }
         .heart {
             position: absolute;
-            width: 50px;
-            height: 50px;
-            background-color: red;
-            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-            animation: float 3s infinite;
+            animation: float 5s forwards;
         }
         @keyframes float {
             0% { transform: translateY(0); }
-            50% { transform: translateY(-30px); }
-            100% { transform: translateY(0); }
+            100% { transform: translateY(-100vh); }
         }
         #countdown {
             font-size: 2em;
-            margin: 20px;
+            margin-top: 20px;
         }
-        .button {
-            padding: 10px 20px;
-            font-size: 1em;
-            cursor: pointer;
-            margin: 10px;
-        }
-        .celebration {
+        #celebration {
             display: none;
             font-size: 2em;
-            color: green;
-            margin-top: 20px;
+            color: red;
         }
     </style>
 </head>
 <body>
-
-    <div id="intro">
-        <h1>Welcome to Valentine's Day Celebration</h1>
-        <div id="countdown">Timer: <span id="time"></span></div>
-        <button class="button" id="yesButton">Yes</button>
-        <button class="button" id="noButton">No</button>
-    </div>
-    
-    <div class="celebration" id="celebrationMessage">Happy Valentine's Day!</div>
-
+    <h1>Happy Valentine's Day!</h1>
+    <div id="intro">Welcome! Get ready for Valentine's Day!</div>
+    <div id="countdown"></div>
+    <button id="yesButton">Yes</button>
+    <button id="noButton">No</button>
+    <div id="celebration">🎉 Happy Valentine's Day! 🎉</div>
+    <audio id="bgMusic" loop>
+        <source src="path/to/valentines_music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
     <script>
-        const endDate = new Date('2026-02-14T00:00:00Z').getTime();
-        const countdownElement = document.getElementById('time');
+        let countdownDate = new Date('2026-02-14T00:00:00').getTime();
+        let countdownElement = document.getElementById('countdown');
+        let music = document.getElementById('bgMusic');
 
-        const countdown = setInterval(() => {
-            const now = new Date().getTime();
-            const distance = endDate - now;
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
-            if (distance < 0) {
-                clearInterval(countdown);
-                countdownElement.innerHTML = "EXPIRED";
-            }
-        }, 1000);
+        function startCountdown() {
+            let interval = setInterval(function() {
+                let now = new Date().getTime();
+                let distance = countdownDate - now;
+                let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                countdownElement.innerHTML = days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's ';
+                if (distance < 0) {
+                    clearInterval(interval);
+                    countdownElement.style.display = 'none';
+                    document.getElementById('celebration').style.display = 'block';
+                    music.play();
+                }
+            }, 1000);
+        }
 
         document.getElementById('yesButton').onclick = function() {
-            document.getElementById('celebrationMessage').style.display = 'block';
-            this.disabled = true;
-            document.getElementById('noButton').disabled = true;
+            alert('Thank you for your love!');
         };
 
         document.getElementById('noButton').onclick = function() {
-            alert('Maybe next time!');
+            alert('No worries! Enjoy your day!');
         };
 
+        document.addEventListener('DOMContentLoaded', (event) => {
+            startCountdown();
+            music.play();
+        });
+
         function createFloatingHearts() {
-            const heartCount = 10;
-            for (let i = 0; i < heartCount; i++) {
-                const heart = document.createElement('div');
+            for (let i = 0; i < 10; i++) {
+                let heart = document.createElement('div');
                 heart.classList.add('heart');
-                heart.style.left = Math.random() * window.innerWidth + 'px';
-                heart.style.top = Math.random() * window.innerHeight + 'px';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.innerHTML = '❤️';
                 document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 5000);
             }
         }
-
-        createFloatingHearts();
+        setInterval(createFloatingHearts, 1000);
     </script>
 </body>
 </html>
